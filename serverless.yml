@@ -1,0 +1,52 @@
+service: book-api
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  stage: 'dev'
+  region: 'me-central-1'
+  memorySize: 128
+  timeout: 3
+
+functions:
+  - getBooks:
+      handler: app/handlers/GetBooks.handler
+      description: list all available books
+      events:
+        - http:
+            path: /books
+            method: get
+
+  - createBook:
+      handler: app/handlers/CreateBook.handler
+      description: create a new book
+      events:
+        - http:
+            path: /books
+            method: post
+
+  - getBookById:
+      handler: app/handlers/GetBookById.handler
+      description: get a book by its ID
+      events:
+        - http:
+            path: /books/{bookId}
+            method: get        
+      
+  - updateBookById:
+      handler: app/handlers/UpdateBookById.handler
+      description: update a book by its ID
+      events:
+        - http:
+            path: /books/{bookId}
+            method: put        
+      
+  - deleteBookById:
+      handler: app/handlers/DeleteBookById.handler
+      description: delete a book by its ID
+      events:
+        - http:
+            path: /books/{bookid}
+            method: delete
+      
+          
