@@ -1,0 +1,13 @@
+{
+  "name": "bookshop",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "https://github.com/AbubakerTagelsir/bookshop.git",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "zod": "^4.0.17"
+  }
+}
